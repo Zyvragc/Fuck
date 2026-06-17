@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Images are loaded from external online links, not local folder files -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1536">
+<title>NOOK — PC Shop</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@700;800;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111;color:#fff;font-family:'Inter',Arial,sans-serif;width:100%;min-width:1200px;overflow-x:auto}
+body{font-weight:900}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+img{display:block;width:100%}
+
+.page{background:#111;min-width:1200px}
+.announcement{
+  height:82px;background:#030303;color:#fff;border-top:1px solid #1f1f1f;
+  display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+  font-size:18px;font-weight:900;letter-spacing:-.5px
+}
+.announcement span{display:flex;align-items:center;gap:112px;white-space:nowrap}
+.dot{font-size:22px;line-height:1}
+
+.hero{
+  height:1030px;background:#000;position:relative;border-bottom:1px solid #171717;overflow:hidden
+}
+.nav{
+  position:absolute;top:142px;left:0;right:0;height:90px;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;padding:0 50px
+}
+.hamb{width:34px;height:24px;display:grid;gap:7px}
+.hamb i{height:3px;background:#fff;border-radius:3px}
+.icons{display:flex;align-items:center;gap:42px}
+.ico{position:relative;width:31px;height:31px}
+.ico.search{border:4px solid #fff;border-radius:50%}
+.ico.search:after{content:"";position:absolute;width:14px;height:4px;background:#fff;right:-10px;bottom:-6px;transform:rotate(45deg);border-radius:3px}
+.ico.user:before{content:"";position:absolute;left:9px;top:1px;width:14px;height:14px;border:4px solid #fff;border-radius:50%}
+.ico.user:after{content:"";position:absolute;left:2px;top:22px;width:26px;height:17px;border:4px solid #fff;border-top:0;border-radius:0 0 18px 18px}
+.ico.cart{border:4px solid #fff;border-radius:5px;margin-left:2px}
+.ico.cart:before{content:"";position:absolute;left:5px;right:5px;top:-11px;height:13px;border:4px solid #fff;border-bottom:0;border-radius:7px 7px 0 0}
+.count{position:absolute;right:-18px;top:-18px;background:#3b3b3b;color:#fff;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.hero-img{
+  position:absolute;left:50%;top:92px;transform:translateX(-50%);width:720px;height:850px;object-fit:contain
+}
+
+.marquee{
+  height:145px;background:#050505;overflow:hidden;display:flex;align-items:center;
+}
+.marquee-track{display:flex;white-space:nowrap;animation:move 26s linear infinite}
+.marquee span{
+  font-family:'Archivo Black',Arial,sans-serif;font-size:36px;font-weight:900;padding-right:120px;letter-spacing:-1.7px
+}
+@keyframes move{to{transform:translateX(-50%)}}
+
+.products-section{background:#050505;padding:0 49px 76px}
+.section-title{
+  font-family:'Archivo Black',Arial,sans-serif;font-size:48px;letter-spacing:-2px;line-height:1;
+  margin-bottom:72px
+}
+.product-row{display:grid;grid-template-columns:560px 560px 560px;gap:36px;overflow:hidden}
+.product-card{background:#202020;border-radius:8px;overflow:hidden;position:relative}
+.product-img{height:540px;object-fit:cover;background:#777}
+.product-info{height:184px;padding:31px 32px;background:#222;color:#fff}
+.product-info h3{font-size:26px;line-height:1.4;letter-spacing:-.7px;margin-bottom:13px}
+.price{font-size:25px;color:#bfbfbf}
+.sale{color:#ff4750}
+.old{color:#777;text-decoration:line-through;margin-left:11px}
+.badge{
+  position:absolute;top:26px;left:26px;background:#000;border-radius:22px;padding:8px 17px;
+  font-size:18px;font-weight:900
+}
+.badge.red{background:#ff3c43;left:auto;right:22px}
+.slider-line{height:4px;background:#222;margin-top:62px;position:relative}
+.slider-line:before{content:"";position:absolute;left:0;top:0;height:4px;width:52%;background:#fff}
+
+.dark-wrap{background:#151515;padding:58px 52px 36px}
+.brand-panel{
+  height:700px;background:#000;border-radius:39px;overflow:hidden;position:relative;margin-bottom:60px;
+  display:grid;place-items:center
+}
+.brand-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.brand-panel h2{
+  position:relative;z-index:2;text-align:center;max-width:1020px;font-size:36px;line-height:1.35;
+  font-family:'Archivo Black',Arial,sans-serif;letter-spacing:-1.3px
+}
+
+.categories-panel{
+  height:842px;background:#000;border-radius:39px;padding:72px 0 0;overflow:hidden;margin-bottom:90px;position:relative;
+  box-shadow:none !important;
+}
+.categories-panel::before,
+.categories-panel::after{
+  display:none !important;
+  content:none !important;
+}
+.categories{display:grid;grid-template-columns:1fr 1.22fr 1fr;gap:36px;padding:0 0}
+.cat{height:670px;position:relative;overflow:hidden;border-radius:9px}
+.cat img{width:100%;height:100%;object-fit:cover;filter:brightness(.78)}
+.cat h3{
+  position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+  text-align:center;font-family:'Archivo Black',Arial,sans-serif;font-size:44px;letter-spacing:-1.2px
+}
+.cat-line{height:4px;background:#171717;margin:52px 74px 0;position:relative}
+.cat-line:before{content:"";position:absolute;left:0;top:0;width:86%;height:4px;background:#fff}
+
+.ice-img{display:block;width:100%;height:930px;border-radius:18px;object-fit:cover;margin-bottom:18px}
+.coming{
+  min-height:420px;background:#000;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;
+  margin-bottom:54px;padding:44px 30px 52px
+}
+.coming h2{font-family:'Archivo Black',Arial,sans-serif;font-size:44px;margin-bottom:24px;letter-spacing:-1.2px;line-height:1}
+.coming p{font-family:'Archivo Black',Arial,sans-serif;font-size:16px;line-height:1.9;letter-spacing:-.2px;margin:0 auto 12px;max-width:900px}
+.preorder{
+  margin-top:22px;border:0;background:#f1f1f1;color:#111;border-radius:44px;width:186px;height:66px;
+  font-size:15px;font-weight:900;display:inline-flex;align-items:center;justify-content:center
+}
+
+.service-black{
+  height:335px;background:#000;display:grid;place-items:center;text-align:center;margin-top:0
+}
+.cube{font-size:34px;margin-bottom:24px}
+.service-black h3{font-size:22px;font-family:'Archivo Black',Arial,sans-serif;margin-bottom:28px}
+.dots{display:flex;justify-content:center;gap:22px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#3e3e3e;display:block}
+.dots i:first-child{background:#fff}
+
+.footer{
+  background:#fff;color:#111;padding:95px 47px 55px;min-height:700px
+}
+.footer h2{font-family:'Archivo Black',Arial,sans-serif;font-size:37px;letter-spacing:-1.4px;margin-bottom:38px}
+.email-row{position:relative;margin-bottom:63px}
+.email-row input{
+  width:100%;height:80px;border:1px solid #e8e8e8;border-radius:10px;padding:0 32px;
+  font-size:24px;font-weight:900;color:#aaa;outline:none
+}
+.email-row button{
+  position:absolute;right:22px;top:21px;width:38px;height:38px;border:0;border-radius:50%;background:#e5e5e5;font-size:25px;font-weight:900
+}
+.footer-grid{display:grid;grid-template-columns:240px 260px 370px;gap:100px;margin-bottom:95px}
+.footer h4{font-size:22px;margin-bottom:35px;letter-spacing:-.5px}
+.footer a,.footer p{display:block;color:#777;font-size:22px;line-height:1.55;margin-bottom:20px;font-weight:900}
+.insta{font-size:36px;margin-bottom:78px}
+.copy{font-size:18px;color:#777;font-weight:900}
+
+.cart-drawer{position:fixed;right:-420px;top:0;width:420px;height:100vh;background:#fff;color:#111;z-index:20;transition:.25s;padding:25px}
+.cart-drawer.open{right:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.cart-head h3{font-size:28px;font-family:'Archivo Black'}
+.cart-head button{background:transparent;border:0;font-size:35px}
+.cart-item{display:grid;grid-template-columns:70px 1fr;gap:12px;border-bottom:1px solid #ddd;padding:12px 0}
+.cart-item img{height:70px;object-fit:cover}
+.cart-item h4{font-size:14px}
+.cart-item p{font-size:14px;color:#777}
+
+/* ===== FIX: continuous top bar + scroll moving underline bars ===== */
+.announcement{
+  height:82px;
+  background:#030303;
+  color:#fff;
+  border-top:1px solid #1f1f1f;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding:0;
+}
+.announcement-track{
+  display:flex;
+  align-items:center;
+  white-space:nowrap;
+  min-width:max-content;
+  animation:topMarquee 17s linear infinite;
+  will-change:transform;
+}
+.announcement-track span{
+  padding:0 76px;
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:-.5px;
+}
+@keyframes topMarquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* next level uses same font feeling as top bar */
+.marquee span{
+  font-family:'Inter', Arial, sans-serif !important;
+  font-weight:900 !important;
+  letter-spacing:-1.7px;
+}
+
+/* underline bar controlled by JS */
+.slider-line,
+.cat-line{
+  overflow:hidden;
+}
+.slider-line:before,
+.cat-line:before{
+  display:none !important;
+}
+.scroll-progress{
+  display:block;
+  height:100%;
+  background:#fff;
+  width:52%;
+  transform:translateX(0);
+  will-change:transform,width;
+  transition:transform .08s linear;
+}
+.categories-progress{
+  width:86%;
+}
+
+
+/* ===== PRODUCT SECTION REAL HORIZONTAL SCROLLBAR ===== */
+.product-row{
+  display:flex !important;
+  gap:36px;
+  overflow-x:auto !important;
+  overflow-y:hidden;
+  scroll-behavior:smooth;
+  padding-bottom:0;
+}
+.product-row::-webkit-scrollbar{
+  display:none;
+}
+.product-row{
+  scrollbar-width:none;
+}
+.product-card{
+  flex:0 0 560px;
+}
+.slider-line{
+  overflow:hidden;
+  height:4px;
+  background:#222;
+}
+.slider-line:before{
+  display:none !important;
+}
+.products-progress{
+  display:block;
+  height:100%;
+  background:#fff;
+  width:50%;
+  transform:translateX(0);
+  transition:transform .08s linear;
+}
+.cat-line:before{
+  display:block !important;
+}
+
+
+/* ===== CATEGORIES SECTION REAL HORIZONTAL SCROLLBAR ===== */
+.categories{
+  display:flex !important;
+  gap:36px;
+  overflow-x:auto !important;
+  overflow-y:hidden;
+  scroll-behavior:smooth;
+  padding:0 !important;
+}
+.categories::-webkit-scrollbar{
+  display:none;
+}
+.categories{
+  scrollbar-width:none;
+}
+.cat{
+  flex:0 0 520px;
+}
+.cat-line{
+  overflow:hidden;
+  height:4px;
+  background:#171717;
+}
+.cat-line:before{
+  display:none !important;
+}
+.categories-progress{
+  display:block;
+  height:100%;
+  background:#fff;
+  width:86%;
+  transform:translateX(0);
+  transition:transform .08s linear;
+}
+
+
+/* ===== ALL WEBSITE TEXT USES NEXT LEVEL FONT ===== */
+html, body, button, input, textarea, select,
+.announcement, .announcement-track span,
+.nav, .icons, .marquee span,
+.section-title, .product-info h3, .price, .badge,
+.brand-panel h2, .cat h3, .coming h2, .coming p,
+.preorder, .service-black h3, .footer h2,
+.footer h4, .footer a, .footer p, .copy,
+.cart-head h3, .cart-item h4, .cart-item p{
+  font-family:'Archivo Black', Arial, sans-serif !important;
+  font-weight:900 !important;
+}
+
+/* Products carousel with 5 cards */
+.product-row{
+  display:flex !important;
+  gap:36px !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+.product-row::-webkit-scrollbar{display:none}
+.product-card{
+  flex:0 0 560px !important;
+}
+.product-info{
+  height:184px;
+}
+.product-info h3{
+  font-size:26px;
+  line-height:1.4;
+  letter-spacing:-.8px;
+}
+.price{
+  font-size:25px;
+}
+
+
+/* ===== ALL WEBSITE TEXT USES TOP BAR FONT ===== */
+html, body, button, input, textarea, select,
+.announcement, .announcement-track span,
+.nav, .icons, .marquee span,
+.section-title, .product-info h3, .price, .badge,
+.brand-panel h2, .cat h3, .coming h2, .coming p,
+.preorder, .service-black h3, .footer h2,
+.footer h4, .footer a, .footer p, .copy,
+.cart-head h3, .cart-item h4, .cart-item p{
+  font-family:'Inter', Arial, sans-serif !important;
+  font-weight:900 !important;
+}
+
+/* Keep strong bold Shopify-like feeling but not the NEXT LEVEL display font */
+.section-title,
+.brand-panel h2,
+.cat h3,
+.coming h2,
+.footer h2{
+  letter-spacing:-1.6px;
+}
+
+
+/* ===== SPEED FIX: top bar + NEXT LEVEL same speed ===== */
+.announcement-track{
+  animation-duration:15s !important;
+}
+.marquee-track{
+  animation-duration:15s !important;
+}
+
+/* ===== CART DRAWER LIKE SCREENSHOT ===== */
+.cart-drawer{
+  position:fixed !important;
+  right:-560px !important;
+  top:0 !important;
+  width:560px !important;
+  height:100vh !important;
+  background:#111111 !important;
+  color:#ffffff !important;
+  z-index:999 !important;
+  transition:.32s ease !important;
+  box-shadow:-10px 0 28px rgba(0,0,0,.45) !important;
+  padding:0 !important;
+  display:block !important;
+}
+.cart-drawer.open{
+  right:0 !important;
+}
+.cart-head{
+  position:absolute !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  height:88px !important;
+  display:block !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.cart-head h3{
+  display:none !important;
+}
+.cart-head button,
+.close-cart{
+  position:absolute !important;
+  top:38px !important;
+  right:34px !important;
+  width:28px !important;
+  height:28px !important;
+  border:0 !important;
+  background:transparent !important;
+  color:#e9e9e9 !important;
+  font-size:29px !important;
+  line-height:24px !important;
+  font-family:Arial, sans-serif !important;
+  font-weight:400 !important;
+}
+.cart-item{
+  display:none !important;
+}
+.cart-empty{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  width:360px;
+  display:grid;
+  justify-items:center;
+}
+.cart-basket{
+  position:relative;
+  width:74px;
+  height:82px;
+  margin-bottom:34px;
+  display:grid;
+  place-items:center;
+}
+.cart-basket-svg{
+  width:64px;
+  height:64px;
+  overflow:visible;
+}
+.cart-basket-svg path{
+  fill:none;
+  stroke:#f4f4f4;
+  stroke-width:3.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.cart-basket-count{
+  position:absolute;
+  right:4px;
+  top:6px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:#1d1d1d;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  font-family:'Inter', Arial, sans-serif;
+  font-weight:900;
+}
+.cart-empty-title{
+  font-family:'Inter', Arial, sans-serif !important;
+  font-size:16px;
+  line-height:1.2;
+  font-weight:900 !important;
+  letter-spacing:-.2px;
+  margin-bottom:30px;
+  text-transform:uppercase;
+}
+.cart-empty-btn{
+  width:224px;
+  height:58px;
+  border:0;
+  border-radius:35px;
+  background:#1c1c1c;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-family:'Inter', Arial, sans-serif !important;
+  font-size:14px;
+  font-weight:900 !important;
+}
+.cart-empty-btn:hover{
+  background:#262626;
+}
+.cart-foot{
+  display:none !important;
+}
+
+
+/* ===== CART WIDTH + 50% BLACK OVERLAY FIX ===== */
+.cart-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.50);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:990;
+  transition:opacity .28s ease, visibility .28s ease;
+}
+.cart-backdrop.show{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.cart-drawer{
+  width:640px !important;
+  right:-640px !important;
+  background:#111111 !important;
+  z-index:999 !important;
+}
+.cart-drawer.open{
+  right:0 !important;
+}
+.cart-empty{
+  width:420px !important;
+}
+.cart-empty-btn{
+  width:250px !important;
+  height:60px !important;
+}
+.close-cart{
+  right:38px !important;
+  top:38px !important;
+}
+
+
+/* ===== CART WIDER + BACKDROP DOES NOT CLOSE CART ===== */
+.cart-drawer{
+  width:760px !important;
+  right:-760px !important;
+}
+.cart-drawer.open{
+  right:0 !important;
+}
+.cart-empty{
+  width:460px !important;
+}
+.cart-empty-btn{
+  width:270px !important;
+}
+.cart-backdrop{
+  pointer-events:auto !important;
+}
+
+
+/* ===== EXTRA WIDE CART + INSTAGRAM ICON FIX ===== */
+.cart-drawer{
+  width:860px !important;
+  right:-860px !important;
+}
+.cart-drawer.open{
+  right:0 !important;
+}
+.cart-empty{
+  width:520px !important;
+}
+.cart-empty-btn{
+  width:285px !important;
+  height:62px !important;
+}
+
+
+
+
+/* ===== CLEAN INSTAGRAM SVG ICON ===== */
+.insta{
+  width:34px !important;
+  height:34px !important;
+  margin-bottom:78px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  color:#111 !important;
+  font-size:0 !important;
+}
+.insta svg{
+  width:34px !important;
+  height:34px !important;
+  display:block !important;
+  stroke:#111 !important;
+  fill:none !important;
+}
+
+
+/* ===== TOP BAR SPACING + CENTER DOT ===== */
+.announcement{
+  overflow:hidden !important;
+}
+.announcement-track{
+  gap:64px !important;
+  align-items:center !important;
+}
+.announcement-track span{
+  padding:0 !important;
+  white-space:nowrap !important;
+}
+.announcement-track b{
+  color:#fff !important;
+  font-size:22px !important;
+  line-height:1 !important;
+  font-family:'Inter', Arial, sans-serif !important;
+  font-weight:900 !important;
+}
+
+
+/* ===== PRODUCT BADGE + CART FULL HEIGHT NO SCROLL FIX ===== */
+.cart-drawer{
+  top:0 !important;
+  bottom:0 !important;
+  height:100vh !important;
+  min-height:100vh !important;
+  max-height:100vh !important;
+  overflow:hidden !important;
+  border:0 !important;
+  outline:0 !important;
+}
+@supports (height:100dvh){
+  .cart-drawer{
+    height:100dvh !important;
+    min-height:100dvh !important;
+    max-height:100dvh !important;
+  }
+}
+.cart-empty{
+  overflow:visible !important;
+}
+.cart-items,
+.cart-content{
+  max-height:calc(100vh - 150px) !important;
+  overflow-y:auto !important;
+}
+.cart-drawer::-webkit-scrollbar{
+  display:none !important;
+}
+.cart-drawer{
+  scrollbar-width:none !important;
+}
+
+
+/* ===== PC CART TRUE FULL HEIGHT FIX ===== */
+.cart-drawer{
+  position:fixed !important;
+  top:0 !important;
+  right:-860px !important;
+  bottom:0 !important;
+  width:860px !important;
+  height:auto !important;
+  min-height:100vh !important;
+  max-height:none !important;
+  background:#111111 !important;
+  border:0 !important;
+  outline:0 !important;
+  border-radius:0 !important;
+  overflow:hidden !important;
+  box-shadow:-10px 0 28px rgba(0,0,0,.45) !important;
+}
+.cart-drawer.open{
+  right:0 !important;
+}
+.cart-backdrop{
+  position:fixed !important;
+  inset:0 !important;
+  height:100vh !important;
+  min-height:100vh !important;
+}
+html:has(.cart-drawer.open),
+body:has(.cart-drawer.open){
+  overflow:hidden !important;
+}
+.cart-empty{
+  position:absolute !important;
+  top:50% !important;
+  left:50% !important;
+  transform:translate(-50%,-50%) !important;
+}
+.cart-drawer::-webkit-scrollbar{
+  display:none !important;
+}
+.cart-drawer{
+  scrollbar-width:none !important;
+}
+@supports (height:100dvh){
+  .cart-drawer{
+    min-height:100dvh !important;
+  }
+  .cart-backdrop{
+    height:100dvh !important;
+    min-height:100dvh !important;
+  }
+}
+
+
+/* ===== PC CART BACKDROP TRUE FULL SCREEN FIX ===== */
+.cart-backdrop{
+  position:fixed !important;
+  left:0 !important;
+  top:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  min-width:100vw !important;
+  min-height:100vh !important;
+  max-width:none !important;
+  max-height:none !important;
+  background:rgba(0,0,0,.50) !important;
+  z-index:990 !important;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  margin:0 !important;
+  padding:0 !important;
+  transform:none !important;
+}
+.cart-backdrop.show{
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+}
+@supports (height:100dvh){
+  .cart-backdrop{
+    height:100dvh !important;
+    min-height:100dvh !important;
+  }
+}
+.cart-drawer{
+  z-index:999 !important;
+}
+
+
+/* ===== NAV ICONS CLEAN WHITE SVG STYLE ===== */
+.icons{
+  display:flex !important;
+  align-items:center !important;
+  gap:38px !important;
+}
+.nav-icon{
+  width:62px !important;
+  height:62px !important;
+  display:grid !important;
+  place-items:center !important;
+  border:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:transparent !important;
+  cursor:pointer !important;
+  position:relative !important;
+}
+.nav-icon svg{
+  width:58px !important;
+  height:58px !important;
+  stroke:#fff !important;
+  stroke-width:4.4 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+  fill:none !important;
+  display:block !important;
+}
+.user-icon svg{
+  width:52px !important;
+  height:52px !important;
+}
+.cart-icon svg{
+  width:58px !important;
+  height:58px !important;
+}
+.ico,
+.ico::before,
+.ico::after,
+.ico span{
+  display:none !important;
+}
+.count{
+  display:none !important;
+}
+
+
+/* ===== NAV ICONS EQUAL SIZE + SEARCH LEFT ===== */
+.nav{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+}
+.nav-left{
+  display:flex !important;
+  align-items:center !important;
+  gap:54px !important;
+}
+.icons{
+  display:flex !important;
+  align-items:center !important;
+  gap:46px !important;
+}
+.nav-icon{
+  width:56px !important;
+  height:56px !important;
+  display:grid !important;
+  place-items:center !important;
+  border:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:transparent !important;
+  cursor:pointer !important;
+  position:relative !important;
+}
+.nav-icon svg,
+.search-icon svg,
+.user-icon svg,
+.cart-icon svg{
+  width:46px !important;
+  height:46px !important;
+  stroke:#fff !important;
+  stroke-width:4 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+  fill:none !important;
+  display:block !important;
+}
+.hamb{
+  width:54px !important;
+  height:54px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  gap:10px !important;
+}
+.hamb i{
+  width:46px !important;
+  height:4px !important;
+  background:#fff !important;
+  display:block !important;
+  border-radius:10px !important;
+}
+.ico,
+.ico::before,
+.ico::after,
+.ico span,
+.count{
+  display:none !important;
+}
+
+
+/* ===== FINAL NAV FIX: SEARCH REALLY ON LEFT ===== */
+.hero .nav{
+  position:absolute !important;
+  top:115px !important;
+  left:64px !important;
+  right:64px !important;
+  z-index:5 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:auto !important;
+}
+.nav-left{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:58px !important;
+}
+.nav-right{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:48px !important;
+}
+.icons{
+  display:none !important;
+}
+.nav-icon{
+  width:56px !important;
+  height:56px !important;
+  display:grid !important;
+  place-items:center !important;
+  border:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:transparent !important;
+  cursor:pointer !important;
+}
+.nav-icon svg{
+  width:46px !important;
+  height:46px !important;
+  stroke:#fff !important;
+  stroke-width:4 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+  fill:none !important;
+}
+.hamb{
+  width:56px !important;
+  height:56px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  gap:10px !important;
+}
+.hamb i{
+  width:46px !important;
+  height:4px !important;
+  background:#fff !important;
+  border-radius:10px !important;
+  display:block !important;
+}
+
+
+/* ===== CART ICON SMALL ALIGNMENT FIX ===== */
+.cart-icon{
+  transform:translateY(-5px) !important;
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+  
+  <div class="announcement">
+    <div class="announcement-track">
+      <span>Livraison Gratuit Partout au Maroc</span><b>•</b>
+      <span>SNOOK All DAY</span><b>•</b>
+      <span>Livraison Gratuit Partout au Maroc</span><b>•</b>
+      <span>SNOOK All DAY</span><b>•</b>
+      <span>Livraison Gratuit Partout au Maroc</span><b>•</b>
+      <span>SNOOK All DAY</span><b>•</b>
+      <span>Livraison Gratuit Partout au Maroc</span><b>•</b>
+      <span>SNOOK All DAY</span><b>•</b>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="hamb"><i></i><i></i><i></i></div>
+
+        <button class="nav-icon search-icon" aria-label="Search">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="27" cy="27" r="18"></circle>
+            <line x1="40" y1="40" x2="55" y2="55"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-icon user-icon" aria-label="Account">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="20" r="11"></circle>
+            <path d="M17 52c4-11 26-11 30 0"></path>
+          </svg>
+        </button>
+
+        <button class="nav-icon cart-icon cart-trigger" aria-label="Cart">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M11 14h8l6 30h27l6-22H24"></path>
+            <line x1="25" y1="51" x2="53" y2="51"></line>
+            <circle cx="29" cy="56" r="3"></circle>
+            <circle cx="51" cy="56" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <img class="hero-img" src="hero.jpg" alt="SNOOK style hero">
+  </section>
+
+  <section class="marquee">
+    <div class="marquee-track">
+      <span>NEXT LEVEL.</span><span>NEXT LEVEL.</span><span>NEXT LEVEL.</span><span>NEXT LEVEL.</span><span>NEXT LEVEL.</span>
+      <span>NEXT LEVEL.</span><span>NEXT LEVEL.</span><span>NEXT LEVEL.</span><span>NEXT LEVEL.</span><span>NEXT LEVEL.</span>
+    </div>
+  </section>
+
+  <section class="products-section" id="productsSection">
+    <h1 class="section-title">TRENDS THIS WEEK</h1>
+    <div class="product-row" id="productScroll">
+      <article class="product-card">
+        <span class="badge">En rupture</span>
+        <img class="product-img" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=90" alt="Mesh Jersey White Green">
+        <div class="product-info">
+          <h3>Nook Street “King 88” Mesh Jersey – White/Green Edition</h3>
+          <div class="price">149.00 dh</div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <span class="badge">En rupture</span>
+        <img class="product-img" src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=90" alt="Black crewneck">
+        <div class="product-info">
+          <h3>"Obsidian" 3D Tonal Crewneck</h3>
+          <div class="price">219.00 dh</div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <span class="badge">En rupture</span>
+        <img class="product-img" src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=90" alt="Black mesh jersey">
+        <div class="product-info">
+          <h3>Nook Street “88 Saint Faith” Jersey – Black Edition</h3>
+          <div class="price"><span class="sale">179.00 dh</span><span class="old">269.00 dh</span></div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <span class="badge">En rupture</span>
+        <img class="product-img" src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=90" alt="Phantom Pulse Crewneck">
+        <div class="product-info">
+          <h3>Nook Street “Phantom Pulse” Crewneck – Off-White / Violet Edition</h3>
+          <div class="price">149.99 dh</div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <span class="badge">En rupture</span>
+        <img class="product-img" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=90" alt="Bloodstar Hoodie">
+        <div class="product-info">
+          <h3>SNOOK “Bloodstar” Oversized Hoodie</h3>
+          <div class="price">279.00 dh</div>
+        </div>
+      </article>
+    </div>
+    <div class="slider-line" id="productBar"><span class="scroll-progress products-progress"></span></div>
+  </section>
+
+  <div class="dark-wrap">
+    <section class="brand-panel">
+      <img src="https://images.unsplash.com/photo-1484516758160-ffc3e3c4b68c?auto=format&fit=crop&w=1600&q=90" alt="chain background">
+      <h2>NOOK IS A MOROCCAN STREETWEAR LABEL FOCUSED ON PREMIUM QUALITY, CLEAN DETAILS, AND TIMELESS URBAN STYLE.</h2>
+    </section>
+
+    <section class="categories-panel" id="categoriesSection">
+      <div class="categories" id="categoryScroll">
+        <div class="cat"><img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=1200&q=90" alt="T-shirts"><h3>T-SHIRTS</h3></div>
+        <div class="cat"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=90" alt="Sweat"><h3>SWEAT</h3></div>
+        <div class="cat"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1200&q=90" alt="Hoodies"><h3>HOODIES</h3></div>
+      </div>
+      <div class="cat-line" id="categoryBar"><span class="scroll-progress categories-progress"></span></div>
+    </section>
+
+    <img class="ice-img" src="coming-jersey.jpg" alt="Frozen jersey coming soon">
+
+    <section class="coming">
+      <div>
+        <h2>COMING SOON</h2>
+        <p>NOT FOR EVERYONE.</p>
+        <p>A NEW DROP IS LOADING BOLD, RAW, AND UNAPOLOGETIC.</p>
+        <p>STAY READY.</p>
+        <button class="preorder">PRE-ORDER</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="service-black">
+    <div>
+      <div class="cube">▧</div>
+      <h3>FREE SHIPPING</h3>
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <h2>JOIN THE NOOK FAMILY</h2>
+    <div class="email-row">
+      <input placeholder="E-mail">
+      <button>›</button>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <h4>Menu principal</h4>
+        <a>Accueil</a>
+        <a>Catalogue</a>
+        <a>Contact</a>
+      </div>
+      <div>
+        <h4>Business</h4>
+        <a>Privacy policy</a>
+        <a>Refund policy</a>
+        <a>Shipping Policy</a>
+        <a>Terms of service</a>
+        <a>Contact information</a>
+      </div>
+      <div>
+        <h4>NOOK</h4>
+        <p>NOOK is a Moroccan streetwear label crafting bold, high-quality pieces for those who move different and dress with confidence.</p>
+      </div>
+    </div>
+    <a class="insta" href="#" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" stroke-width="2.2"></rect>
+        <circle cx="12" cy="12" r="4.2" stroke-width="2.2"></circle>
+        <circle cx="17.4" cy="6.6" r="1.2" fill="#111" stroke="none"></circle>
+      </svg>
+    </a>
+    <div class="copy">© 2026, NOOK. Commerce électronique propulsé par Shopify</div>
+  </footer>
+</div>
+
+<div class="cart-backdrop"></div>
+<aside class="cart-drawer">
+  <div class="cart-head">
+    <button class="close-cart" aria-label="Fermer">×</button>
+  </div>
+  <div class="cart-empty">
+    <div class="cart-basket">
+      <svg class="cart-basket-svg" viewBox="0 0 72 72" aria-hidden="true">
+        <path d="M24 18v12" />
+        <path d="M16 29h32l-5 20H22z" />
+      </svg>
+      <span class="cart-basket-count">0</span>
+    </div>
+    <div class="cart-empty-title">VOTRE PANIER EST VIDE</div>
+    <a class="cart-empty-btn" href="#productsSection">Explorer nos produits</a>
+  </div>
+</aside>
+
+<script>
+const drawer = document.querySelector('.cart-drawer');
+document.querySelector('.cart-trigger').onclick = () => drawer.classList.add('open');
+document.querySelector('.close-cart').onclick = () => drawer.classList.remove('open');
+
+
+
+
+/* ===== PRODUCT CAROUSEL LINE FOLLOWS LEFT/RIGHT SCROLL ===== */
+(function(){
+  const row = document.getElementById('productScroll');
+  const bar = document.querySelector('.products-progress');
+
+  function updateProductLine(){
+    if(!row || !bar) return;
+    const maxScroll = row.scrollWidth - row.clientWidth;
+    const progress = maxScroll <= 0 ? 0 : row.scrollLeft / maxScroll;
+    const barWidth = bar.offsetWidth || 1;
+    const trackWidth = row.clientWidth;
+    const maxMove = Math.max(0, trackWidth - barWidth);
+    bar.style.transform = `translateX(${progress * maxMove}px)`;
+  }
+
+  if(row){
+    row.addEventListener('scroll', updateProductLine, {passive:true});
+    window.addEventListener('load', updateProductLine);
+    setTimeout(updateProductLine, 200);
+
+    /* mouse wheel over product row moves it horizontally on PC */
+    row.addEventListener('wheel', function(e){
+      if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+        e.preventDefault();
+        row.scrollLeft += e.deltaY;
+      }
+      updateProductLine();
+    }, {passive:false});
+  }
+})();
+
+
+/* ===== CATEGORY CAROUSEL LINE FOLLOWS LEFT/RIGHT SCROLL ===== */
+(function(){
+  const row = document.getElementById('categoryScroll');
+  const bar = document.querySelector('.categories-progress');
+
+  function updateCategoryLine(){
+    if(!row || !bar) return;
+    const maxScroll = row.scrollWidth - row.clientWidth;
+    const progress = maxScroll <= 0 ? 0 : row.scrollLeft / maxScroll;
+    const barWidth = bar.offsetWidth || 1;
+    const trackWidth = row.clientWidth;
+    const maxMove = Math.max(0, trackWidth - barWidth);
+    bar.style.transform = `translateX(${progress * maxMove}px)`;
+  }
+
+  if(row){
+    row.addEventListener('scroll', updateCategoryLine, {passive:true});
+    window.addEventListener('load', updateCategoryLine);
+    setTimeout(updateCategoryLine, 200);
+
+    row.addEventListener('wheel', function(e){
+      if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+        e.preventDefault();
+        row.scrollLeft += e.deltaY;
+      }
+      updateCategoryLine();
+    }, {passive:false});
+  }
+})();
+
+
+/* ===== CART BACKDROP OPEN/CLOSE ===== */
+(function(){
+  const drawer = document.querySelector('.cart-drawer');
+  const backdrop = document.querySelector('.cart-backdrop');
+  const openButtons = document.querySelectorAll('.cart-trigger');
+  const closeButton = document.querySelector('.close-cart');
+
+  function openCart(){
+    if(drawer) drawer.classList.add('open');
+    if(backdrop) backdrop.classList.add('show');
+  }
+  function closeCart(){
+    if(drawer) drawer.classList.remove('open');
+    if(backdrop) backdrop.classList.remove('show');
+  }
+
+  openButtons.forEach(btn => btn.addEventListener('click', function(e){
+    e.preventDefault();
+    openCart();
+  }));
+  if(closeButton) closeButton.addEventListener('click', closeCart);
+})();
+
+</script>
+</body>
+</html>
